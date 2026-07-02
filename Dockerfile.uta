@@ -1,0 +1,5 @@
+FROM --platform=linux/amd64 biocommons/uta:uta_20241220
+# The base image's init script downloads uta_20241220.pgd.gz at runtime, but
+# dl.biocommons.org now requires human verification. Pre-copy the file so the
+# init script skips the download.
+COPY uta_20241220.pgd.gz /tmp/

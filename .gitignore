@@ -9,3 +9,4 @@ pyproject.toml
 .idea/
 .DS_Store
 schema/*/build/
+/uta_20241220.pgd.gz
