@@ -16,21 +16,24 @@ services:
     ports:
       - 5000:5000
 
-  uta:
-    # Test:
-    # psql -XAt postgres://anonymous@localhost:6543/uta -c 'select count(*) from uta_20241220.transcript'
-    # 314227
-    build:
-      context: .
-      dockerfile: Dockerfile.uta
-    platform: linux/amd64
-    environment:
-      - POSTGRES_PASSWORD=some-password-that-you-make-up
-    volumes:
-      - uta_vol:/var/lib/postgresql/data
-    # Expose the uta service to localhost for debugging
-    ports:
-      - 5432:5432
+  # There is no need for a local clone of UTA. You can use the public service.
+  # See: https://github.com/biocommons/uta
+  # uta:
+  #   # Test:
+  #   # psql -XAt postgres://anonymous@localhost:6543/uta -c 'select count(*) from uta_20241220.transcript'
+  #   # 314227
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.uta
+  #   platform: linux/amd64
+  #   environment:
+  #     - POSTGRES_PASSWORD=some-password-that-you-make-up
+  #   volumes:
+  #     - uta_vol:/var/lib/postgresql/data
+  #     # Expose the uta service to localhost for debugging. Change to some_free_port:5432 if you already
+  #     # have postgres on 5432.
+  #   ports:
+  #     - 6543:5432
 
   jupyter:
     build: .
@@ -39,7 +42,7 @@ services:
       - GA4GH_VRS_DATAPROXY_URI=http://seqrepo-rest-service:5000/seqrepo
     depends_on:
       - seqrepo-rest-service
-      - uta
+      # - uta
     volumes:
       - ./notebooks:/notebooks
     ports:

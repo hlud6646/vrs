@@ -66,3 +66,11 @@ saved in Jupyter persist back to that directory.
 
 Data files outside of `vrs-python/notebooks/` (e.g. a VCF elsewhere on your machine) won't be
 visible. Copy them into `vrs-python/notebooks/`.
+
+
+## Notebooks
+
+The notebooks in `./notebooks` contain end-to-end examples of building VRS objects. 
+In addition to constructions specific to the type of variant in the filename, 
+- `2_Substitution.ipynb` also contains a discussion of what SeqRepo and UTA databases are.
+- `3_Deletion.ipynb` demonstrates that the same molecular change can be represented in biologically equivalent but semantically different ways, and that the VRS spec provides a normalisation strategy to overcome this.
